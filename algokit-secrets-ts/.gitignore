@@ -1,0 +1,4 @@
+node_modules/
+dist/
+.app-token
+.DS_Store

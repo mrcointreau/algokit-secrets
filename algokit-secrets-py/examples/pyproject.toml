@@ -1,0 +1,12 @@
+[project]
+name = "algokit-secrets-examples"
+version = "0.0.0"
+requires-python = ">=3.10"
+dependencies = [
+    "algokit-secrets",
+    "algokit-utils>=5.0.0a15",
+    "testcontainers>=4.9",
+]
+
+[tool.uv.sources]
+algokit-secrets = { path = "..", editable = true }

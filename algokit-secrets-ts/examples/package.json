@@ -1,0 +1,14 @@
+{
+  "name": "algokit-secrets-examples",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "algokit-secrets": "file:..",
+    "@algorandfoundation/algokit-utils": "^10.0.0-alpha.38",
+    "testcontainers": "^11.11.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0"
+  }
+}

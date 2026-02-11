@@ -1,0 +1,5 @@
+__pycache__/
+*.egg-info/
+.venv/
+.app-token
+.DS_Store

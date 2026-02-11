@@ -1,0 +1,48 @@
+{
+  "name": "algokit-secrets",
+  "version": "0.1.0",
+  "description": "Fetch Algorand mnemonics from secret providers (HashiCorp Vault, etc.) and return AlgoKit-compatible signers",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./providers/hashicorp": {
+      "types": "./dist/providers/hashicorp/index.d.ts",
+      "import": "./dist/providers/hashicorp/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist",
+    "lint": "eslint src tests",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run --project unit",
+    "test:watch": "vitest --project unit",
+    "test:integration": "vitest run --project integration"
+  },
+  "peerDependencies": {
+    "@algorandfoundation/algokit-utils": ">=10.0.0-alpha.38"
+  },
+  "devDependencies": {
+    "@algorandfoundation/algokit-utils": "^10.0.0-alpha.38",
+    "@eslint/js": "^9.39.2",
+    "@types/node": "^25.2.3",
+    "eslint": "^9.39.2",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-simple-import-sort": "^12.1.1",
+    "prettier": "^3.8.1",
+    "testcontainers": "^11.11.0",
+    "typescript": "^5.5.0",
+    "typescript-eslint": "^8.55.0",
+    "vitest": "^4.0.18"
+  },
+  "license": "MIT"
+}
