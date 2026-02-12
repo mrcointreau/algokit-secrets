@@ -140,3 +140,23 @@ info = client.lookup_token()
 | --- | --- |
 | `VAULT_ADDR` | Vault server URL (used when `url` is not passed) |
 | `VAULT_TOKEN` | Vault auth token (used when `token` is not passed) |
+
+## Errors
+
+All errors extend `VaultError` (base class):
+
+| Error | When |
+| --- | --- |
+| `VaultConnectionError` | Cannot connect to Vault server |
+| `VaultTokenExpiredError` | Token is expired or invalid (HTTP 403) |
+| `VaultPathNotFoundError` | Secret path does not exist (HTTP 404) |
+| `VaultFieldNotFoundError` | Secret exists but requested field is absent |
+
+```python
+from algokit_secrets.providers import from_vault, VaultTokenExpiredError
+
+try:
+    account = from_vault(algorand, path="algorand/myaccount")
+except VaultTokenExpiredError:
+    print("Renew your Vault token")
+```

@@ -137,3 +137,26 @@ const { ttl, expireTime } = await client.lookupToken();
 | ------------- | -------------------------------------------------- |
 | `VAULT_ADDR`  | Vault server URL (used when `url` is not passed)   |
 | `VAULT_TOKEN` | Vault auth token (used when `token` is not passed) |
+
+## Errors
+
+All errors extend `VaultError` (base class):
+
+| Error                     | When                                        |
+| ------------------------- | ------------------------------------------- |
+| `VaultConnectionError`    | Cannot connect to Vault server              |
+| `VaultTokenExpiredError`  | Token is expired or invalid (HTTP 403)      |
+| `VaultPathNotFoundError`  | Secret path does not exist (HTTP 404)       |
+| `VaultFieldNotFoundError` | Secret exists but requested field is absent |
+
+```typescript
+import { VaultConnectionError, VaultTokenExpiredError } from "algokit-secrets/providers/hashicorp";
+
+try {
+  const account = await fromVault(algorand, { path: "algorand/myaccount" });
+} catch (err) {
+  if (err instanceof VaultTokenExpiredError) {
+    console.error("Renew your Vault token");
+  }
+}
+```

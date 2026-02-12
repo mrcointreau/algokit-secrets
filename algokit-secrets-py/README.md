@@ -18,44 +18,7 @@ pip install algokit-secrets
 
 Requires: Python >= 3.10, `httpx >= 0.27`
 
-## Quick start
-
-```python
-from algokit_utils import AlgorandClient
-
-# Import from the provider you need
-from algokit_secrets.providers import from_vault
-
-algorand = AlgorandClient.default_localnet()
-
-account = from_vault(
-    algorand,
-    path="algorand/myaccount",
-)
-# account is an AddressWithSigners — use it like any other AlgoKit account
-```
-
-See provider-specific READMEs for full configuration and setup instructions.
-
-## Errors
-
-All provider errors extend `VaultError` (provider-scoped base class):
-
-| Error | When |
-| --- | --- |
-| `VaultConnectionError` | Cannot connect to Vault server |
-| `VaultTokenExpiredError` | Token is expired or invalid (HTTP 403) |
-| `VaultPathNotFoundError` | Secret path does not exist (HTTP 404) |
-| `VaultFieldNotFoundError` | Secret exists but requested field is absent |
-
-```python
-from algokit_secrets.providers import from_vault, VaultTokenExpiredError
-
-try:
-    account = from_vault(algorand, path="algorand/myaccount")
-except VaultTokenExpiredError:
-    print("Renew your Vault token")
-```
+See provider-specific READMEs for usage, configuration, and API docs.
 
 ## Examples
 
@@ -68,6 +31,12 @@ uv run pytest -v
 ```
 
 Unit tests use [pytest](https://docs.pytest.org/) with mocked HTTP — no Vault server required.
+
+Integration tests spin up a real Vault instance via [testcontainers](https://testcontainers.com/) (requires Docker):
+
+```bash
+uv run pytest -m integration
+```
 
 ## License
 

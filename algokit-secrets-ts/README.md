@@ -18,46 +18,7 @@ npm install algokit-secrets
 
 Peer dependency: `@algorandfoundation/algokit-utils >= 10.0.0`
 
-## Quick start
-
-```typescript
-import { AlgorandClient } from "@algorandfoundation/algokit-utils";
-
-// Import from the provider you need
-import { fromVault } from "algokit-secrets/providers/hashicorp";
-
-const algorand = AlgorandClient.defaultLocalNet();
-
-const account = await fromVault(algorand, {
-  path: "algorand/myaccount",
-});
-// account is an AddressWithTransactionSigner — use it like any other AlgoKit account
-```
-
-See provider-specific READMEs for full configuration and setup instructions.
-
-## Errors
-
-All provider errors extend `VaultError` (provider-scoped base class):
-
-| Error                     | When                                        |
-| ------------------------- | ------------------------------------------- |
-| `VaultConnectionError`    | Cannot connect to Vault server              |
-| `VaultTokenExpiredError`  | Token is expired or invalid (HTTP 403)      |
-| `VaultPathNotFoundError`  | Secret path does not exist (HTTP 404)       |
-| `VaultFieldNotFoundError` | Secret exists but requested field is absent |
-
-```typescript
-import { VaultConnectionError, VaultTokenExpiredError } from "algokit-secrets/providers/hashicorp";
-
-try {
-  const account = await fromVault(algorand, { path: "algorand/myaccount" });
-} catch (err) {
-  if (err instanceof VaultTokenExpiredError) {
-    console.error("Renew your Vault token");
-  }
-}
-```
+See provider-specific READMEs for usage, configuration, and API docs.
 
 ## Examples
 
@@ -70,6 +31,12 @@ npm test
 ```
 
 Unit tests use [Vitest](https://vitest.dev/) with mocked HTTP — no Vault server required.
+
+Integration tests spin up a real Vault instance via [testcontainers](https://testcontainers.com/) (requires Docker):
+
+```bash
+npm run test:integration
+```
 
 ## License
 
